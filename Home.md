@@ -7,18 +7,27 @@ We build this a few years ago with the frustration of not having a easy to use a
 The basis usage of Clock
 
 ```C#
-var currentDateTime = Clock.Now;
-var currentDate = Clock.Today;
-var yesterday = Clock.Yesterday;
-var tomorrow = Clock.Tomorrow;
+
+var currentDateTime = Clock.Now; //with time component
+var currentDate = Clock.Today; //with date component only time will be 00:00:00
+var yesterday = Clock.Yesterday; //with date component only time will be 00:00:00
+var tomorrow = Clock.Tomorrow; //with date component only time will be 00:00:00
+var ticks = Clock.Ticks; //with date component only time will be 00:00:00
 ```
 
 ### DateTime Extension
 
 There are some basic extension methods for the DateTime 
 
-### How do use Clock in test
+```C#
+//Let's assume its 2015-1-15 17:00:00 
+var startOfDay = Clock.Now.StartOfDay(); //returns 2015-1-15 00:00:00
+var endOfTheDay = Clock.Now.StartOfDay(); //returns 2015-1-15 23:59:59
 
+var startOfDay= Clock.Now.StartOfDay(); //returns 2015-1-1 00:00:00
+var endOfMonth = Clock.Now.EndOfMonth(); //returns 2015-1-31 23:59:59
+```
+### How do use Clock in test
 
 Basis test that asserts that today is today :smile: 
 
