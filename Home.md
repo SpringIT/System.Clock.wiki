@@ -27,15 +27,26 @@ var endOfTheDay = Clock.Now.StartOfDay(); //returns 2015-1-15 23:59:59
 var startOfDay= Clock.Now.StartOfDay(); //returns 2015-1-1 00:00:00
 var endOfMonth = Clock.Now.EndOfMonth(); //returns 2015-1-31 23:59:59
 ```
-### How do use Clock in test
 
-Basis test that asserts that today is today :smile: 
+### Test methods
 
+In a unit test you want to be able to fix clock to a certain date. You can do this be providing a lambda expression to the `Clock.DateTimeProvider` method
+
+```C#
+Clock.DateTimeProvider = () => new DateTime(2014, 1, 1, 0, 0, 0);
+```
+
+In the tear down of your test you can reset te clock again back to normal operation mode
+
+```C#
+Clock.Reset();
+```
+
+
+### Test examples
 ```C#
 Clock.DateTimeProvider = () => new DateTime(2014, 1, 1, 12, 0, 0);
 
 var expected = new DateTime(2014, 1, 1, 0, 0, 0);
-
 Clock.Today.Should().Be(expected);
 ```
-
