@@ -1,6 +1,6 @@
 #Spring IT System.Clock
 
-We build this a few years ago with the frustration of not having a easy to use and easy to test DateTime.
+A few years ago we build this Clock to get rid of a frustration of testing code with DateTime in it. `Clock` was born. Today the 12th of july 2015 we wanted to share it with the community.
 
 ### Basis usage
 
