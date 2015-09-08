@@ -24,7 +24,7 @@ There are some basic extension methods for the DateTime
 var startOfDay = Clock.Now.StartOfDay(); //returns 2015-1-15 00:00:00
 var endOfTheDay = Clock.Now.StartOfDay(); //returns 2015-1-15 23:59:59
 
-var startOfDay= Clock.Now.StartOfDay(); //returns 2015-1-1 00:00:00
+var startOfDay= Clock.Now.StartOfMonth(); //returns 2015-1-1 00:00:00
 var endOfMonth = Clock.Now.EndOfMonth(); //returns 2015-1-31 23:59:59
 ```
 
