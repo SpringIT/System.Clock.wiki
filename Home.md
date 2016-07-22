@@ -39,41 +39,35 @@ var endOfMonth = clock.Now.EndOfMonth(); //returns 2015-1-31 23:59:59
 With the IClock interface you can now easaly Mock your dates.
 
 ```C#
- [TestFixture]
-    public class ClockProviderTest
-    {
-        private IClock _clockProvider;
+[TestFixture]
+public class ClockProviderTest
+{
+	private IClock _clockProvider;
 
-        private class TestClock : IClock
-        {
-            internal static readonly DateTime TheClock = new DateTime(2014, 1, 1, 12, 0, 0);
+	private class TestClock : IClock
+	{
+		internal static readonly DateTime TheClock = new DateTime(2014, 1, 1, 12, 0, 0);
 
-            public DateTime Now => TheClock;
-        }
+		public DateTime Now => TheClock;
+	}
 
-        [SetUp]
-        public void Setup()
-        {
+	[SetUp]
+	public void Setup()
+	{
 
 
-            _clockProvider = new TestClock();
-        }
+		_clockProvider = new TestClock();
+	}
 
-        [Test]
-        public void Now()
-        {
-            var now = _clockProvider.Now;
+	[Test]
+	public void Now()
+	{
+		var now = _clockProvider.Now;
 
-            now.Should().Be(TestClock.TheClock);
-        }
-    }
+		now.Should().Be(TestClock.TheClock);
+	}
+}
 ```
 
 
-### Test examples
-```C#
-Clock.DateTimeProvider = () => new DateTime(2014, 1, 1, 12, 0, 0);
 
-var expected = new DateTime(2014, 1, 1, 0, 0, 0);
-Clock.Today.Should().Be(expected);
-```
