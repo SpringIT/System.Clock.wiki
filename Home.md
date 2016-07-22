@@ -36,7 +36,7 @@ var endOfMonth = clock.Now.EndOfMonth(); //returns 2015-1-31 23:59:59
 
 ### Testing with IClock
 
-With the IClock interface you can now easaly Mock your dates.
+With the IClock interface you can now easily Mock your dates. You can check out the [unit test project](https://github.com/SpringIT/System.Clock/tree/master/System.Clock.Tests) for samples
 
 ```C#
 [TestFixture]
