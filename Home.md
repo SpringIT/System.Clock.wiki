@@ -28,7 +28,7 @@ There are some basic extension methods for the DateTime
 ```C#
 //Let's assume its 2015-1-15 17:00:00 
 var startOfDay = clock.Now.StartOfDay(); //returns 2015-1-15 00:00:00
-var endOfTheDay = clock.Now.StartOfDay(); //returns 2015-1-15 23:59:59
+var endOfTheDay = clock.Now.EndOfDay(); //returns 2015-1-15 23:59:59
 
 var startOfDay= clock.Now.StartOfMonth(); //returns 2015-1-1 00:00:00
 var endOfMonth = clock.Now.EndOfMonth(); //returns 2015-1-31 23:59:59
